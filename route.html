@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>セリオ（新しいURLに移りました）</title>
+<style>
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;margin:0;background:#f3f5f4;color:#222;line-height:1.7}
+.box{max-width:460px;margin:40px auto;padding:24px;background:#fff;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+h1{font-size:20px;margin:0 0 10px;color:#1f6f5c}
+a.btn{display:block;text-align:center;background:#1f6f5c;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:14px;border-radius:10px;margin:16px 0}
+.url{word-break:break-all;font-weight:700}
+.hint{font-size:14px;color:#666}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>セリオのアプリは、新しいURLに移りました</h1>
+  <p>新しいURL：<br><span class="url">https://serioinc.github.io/serio-m/</span></p>
+  <a class="btn" id="go" href="https://serioinc.github.io/serio-m/">新しいURLを開く</a>
+  <p class="hint">・新しいURLでは、もう一度 Dropbox でログインしてください（〇×や日報などのデータは消えていません）。<br>
+  ・ホーム画面やブックマークに入れている人は、新しいURLで入れ直してください。<br>
+  ・5秒たつと、自動で新しいURLに移ります。</p>
+</div>
+<script>
+// 古いURLのページ名（docs.html・route.html など）を引きついで移る。ログインの途中の情報（? や #）は引きつがない
+(function(){
+  var p = location.pathname.replace(/^\/serio-m\/?/, ''), ok = /^(|index\.html|docs\.html|route\.html)$/.test(p);
+  var to = 'https://serioinc.github.io/serio-m/' + (ok && p !== 'index.html' ? p : '');
+  document.getElementById('go').href = to;
+  setTimeout(function(){ location.replace(to); }, 5000);
+})();
+</script>
+</body>
+</html>
