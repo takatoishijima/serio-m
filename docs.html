@@ -30,6 +30,16 @@ a.btn{display:block;text-align:center;background:#1f6f5c;color:#fff;text-decorat
   var p = location.pathname.replace(/^\/serio-m\/?/, ''), ok = /^(|index\.html|docs\.html|route\.html)$/.test(p);
   var to = 'https://serioinc.github.io/serio-m/' + (ok && p !== 'index.html' ? p : '');
   document.getElementById('go').href = to;
+  // iPhone のホーム画面のアイコン（古いURLで作った物）から開いたとき：移っても毎回ログインが要るので、アイコンを作り直してもらう
+  if (navigator.standalone === true){
+    document.querySelector('.box').innerHTML = '<h1>ホーム画面のアイコンを作り直してください</h1>'
+      + '<p>このアイコンは古いURLで作られています。このままだと、開くたびに Dropbox のログインが出ます。</p>'
+      + '<ol style="padding-left:1.3em;line-height:1.8"><li>このアイコンを長押しして「ブックマークを削除」（または「Appを削除」）します。</li>'
+      + '<li>Safari で <b class="url">https://serioinc.github.io/serio-m/</b> を開きます。</li>'
+      + '<li>下の共有ボタン（□に↑）→「ホーム画面に追加」を押します。</li>'
+      + '<li>新しいアイコンから開き、Dropbox にログインします（はじめの1回だけ）。</li></ol>';
+    return;
+  }
   setTimeout(function(){ location.replace(to); }, 5000);
 })();
 </script>
